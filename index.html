@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Pribadi - Hafiyz</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+  <style>
+    /* --- Reset & Global --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #333;
+      background: #f4f7fa;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; }
+
+    /* --- Header --- */
+    header {
+      background: linear-gradient(135deg, #004aad, #0077b6);
+      color: white;
+      padding: 80px 20px 60px;
+      text-align: center;
+      animation: fadeInDown 1.5s ease-in-out;
+      position: relative;
+    }
+    header img {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid white;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      margin-bottom: 20px;
+      animation: fadeInUp 1.5s ease-in-out;
+    }
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+    header p {
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+    }
+
+    /* --- Navbar --- */
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #003566;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav a {
+      color: white;
+      padding: 15px 20px;
+      font-weight: bold;
+      transition: background 0.3s, color 0.3s;
+    }
+    nav a:hover {
+      background: #0077b6;
+      color: #f4f7fa;
+    }
+
+    /* --- Sections --- */
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 60px 20px;
+      animation: fadeInUp 1.5s ease-in-out;
+    }
+    section h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #004aad;
+      font-size: 2rem;
+      position: relative;
+    }
+    section h2::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: #0077b6;
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+
+    /* --- About --- */
+    .about {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+    .about:hover {
+      transform: translateY(-5px);
+    }
+
+    /* --- Services --- */
+    .services-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+    .service {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .service:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+    .service h3 {
+      margin-bottom: 10px;
+      color: #0077b6;
+    }
+
+    /* --- Hobbies --- */
+    .hobbies-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+    .hobby {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .hobby:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+    .hobby img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      margin-bottom: 0;
+      margin-top: 10px;
+    }
+    .hobby h3 {
+      color: #0077b6;
+      margin-bottom: 15px;
+      margin-top: 0;
+    }
+
+    /* --- Contact --- */
+    .contact {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .contact p {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 0.7rem 0;
+      font-size: 1.1rem;
+    }
+    .contact p strong, .contact p a {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 500;
+      color: #004aad;
+    }
+    .contact i {
+      font-size: 1.3em;
+      color: #0077b6;
+      min-width: 1.5em;
+      text-align: center;
+    }
+
+    /* --- Footer --- */
+    footer {
+      background: #003566;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+      font-size: 0.9rem;
+    }
+
+    /* --- Animations --- */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 600px) {
+      header h1 { font-size: 2rem; }
+      header p { font-size: 1rem; }
+      header img { width: 120px; height: 120px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <img src="https://i.ibb.co.com/Mk90TWS0/profil.jpg" alt="Foto Profil Hafiyz">
+    <h1>Hafiyz Nurhidayah</h1>
+    <p>Web Developer | UI/UX Designer | Freelancer</p>
+  </header>
+
+  <!-- Navbar -->
+  <nav>
+    <a href="#about">Tentang Saya</a>
+    <a href="#services">Minat saya</a>
+    <a href="#hobbies">Hobi</a>
+    <a href="#contact">Kontak</a>
+  </nav>
+
+  <!-- About -->
+  <section id="about">
+    <div class="about">
+      <h2>Tentang Saya</h2>
+      <p>
+        Halo, saya <strong>Hafiyz</strong> seorang pelajar SMK jurusan Pengembangan Perangkat Lunak dan Gim (PPLG) yang memiliki passion besar dalam dunia desain UI/UX dan pengembangan front-end. saya senang mengeksplorasi teknoloi terbaru dan menciptakan solusi digtal yang tidak hanya fungsional, tetapi juga memberikan pengalaman pengguna yang menyenangkan dan intuitif
+      </p>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <h2>Minat saya</h2>
+    <div class="services-list">
+      <div class="service">
+Saya minat masuk PPLG karena saya ingin menjadi software engineer yang hebat seperti Mark Zuckerberg. Sejak kecil saya sudah tertarik dengan dunia teknologi, terutama komputer dan aplikasi yang bisa membantu kehidupan manusia menjadi lebih mudah. Saya percaya bahwa dengan masuk jurusan PPLG, saya bisa mempelajari banyak hal tentang pemrograman, pembuatan aplikasi, desain perangkat lunak, dan cara kerja sistem komputer. Selain itu, saya juga ingin melatih kemampuan berpikir logis, kreatif, dan problem solving agar mampu menciptakan inovasi yang bermanfaat di masa depan. Impian saya adalah bisa membuat aplikasi atau platform digital yang tidak hanya populer, tetapi juga memberi dampak positif bagi banyak orang, khususnya di Indonesia. Dengan semangat belajar yang tinggi, saya yakin PPLG adalah langkah awal terbaik untuk mewujudkan cita-cita saya sebagai seorang software engineer yang sukses dan menginspirasi banyak orang.
+      </div>
+    </div>
+  </section>
+
+  <!-- Hobbies -->
+  <section id="hobbies">
+    <h2>Hobi</h2>
+    <div class="hobbies-list">
+      <div class="hobby">
+        <h3>Futsal</h3>
+        <img src="https://i.ibb.co.com/PvXCzC07/617a1fdbd3aa3.jpg" alt="Futsal">
+      </div>
+      <div class="hobby">
+        <h3>Lari</h3>
+        <img src="https://i.ibb.co.com/GvFh8mRg/shutterstock-1030702516.jpg" alt="Lari">
+      </div>
+      <div class="hobby">
+        <h3>Coding</h3>
+        <img src="https://i.ibb.co.com/4w2pNMWS/photo-1529101091764-c3526daf38fe.jpg" alt="Ngoding">
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="contact">
+      <h2>Kontak</h2>
+      <p><i class="fa-solid fa-envelope"></i><strong><a href="mailto:hafiyznurhidayah09@gmail.com">Email: hafiyznurhidayah09@gmail.com</a></strong></p>
+      <p><i class="fa-brands fa-whatsapp"></i><strong><a href="https://wa.me/6285714093898" target="_blank">WhatsApp: 085714093898</a></strong></p>
+      <p><i class="fa-brands fa-instagram"></i><strong><a href="https://instagram.com/hapiis118" target="_blank">Instagram: @hapiis118</a></strong></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Hafiyz Nurhidayah. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
